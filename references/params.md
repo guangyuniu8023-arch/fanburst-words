@@ -5,7 +5,7 @@
 | 字段 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
 | `photos` | `string[]` | 是 | 无 | 工作区相对路径数组，取第 1 张原图（兼容 `photo` / `source` 字符串别名）。禁止传入 URL 或绝对路径。 |
-| `text` | `string[]` | 否 | `["I", "LOVE", "THIS", "SKY", "AT NIGHT"]` | 5 组可改词语槽位，自动分配到 23 个三层扇形辐射节点（少于 5 词自动循环补齐，支持中英文）。 |
+| `text` | `string[]` | 否 | `["I", "LOVE", "THIS", "SKY", "AT NIGHT"]` | 5 组可改词语槽位，自动分配到 23 个三层扇形辐射节点（少于 5 词自动循环补齐）；默认纯英文（仅用户明确要求时支持中文兜底）。 |
 | `anchor` | `[number, number]` | 否 | 自动检测 | 扇形爆发中心坐标 `[x, y]`（归一化 `0.0~1.0` 或像素坐标）。省略时由随包模型自动锚定在主体头顶/焦点上方。 |
 | `head_box` | `[number, number, number, number]` | 否 | `null` | 可选主体头部包围框 `[x0, y0, x1, y1]`（归一化 `0~1`），用于精准定位头顶扇心。 |
 | `mask` | `string` | 否 | `null` | 可选等尺寸人物遮罩相对路径，提供时严格保护前景主体原像素不被底部扇叶覆盖。 |
@@ -37,7 +37,7 @@
 
 ## 5. 随包字体与离线许可
 
-- `assets/fonts/Montserrat-Bold.ttf`（SIL Open Font License 1.1）
-- `assets/fonts/ZCOOLKuaiLe-Regular.ttf`（SIL Open Font License 1.1，中文字符回退）
+- `assets/fonts/MPLUSRounded1c-ExtraBold.ttf`（SIL Open Font License 1.1）
+- `assets/fonts/ZCOOLKuaiLe-Regular.ttf`（SIL Open Font License 1.1，仅在用户明确指定中文文案时的字形兜底）
 - `assets/fonts/OFL.txt`（完整许可正文）
 - `assets/seg_model.npz`（离线轻量纯 NumPy 主体轮廓与头顶锚点模型）
